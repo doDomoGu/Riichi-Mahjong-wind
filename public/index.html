@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>立直麻将 · M规计分</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-viewport">
+      <section id="screen-setup" class="screen-table">
+        <div class="table-square-outer table-fill">
+          <div id="table-setup" class="table-square" aria-label="选择东家">
+            <svg class="table-diagonals" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <line class="diag diag-a" x1="0" y1="0" x2="100" y2="100" />
+              <line class="diag diag-b" x1="100" y1="0" x2="0" y2="100" />
+            </svg>
+            <div class="table-center-dot" aria-hidden="true"></div>
+            <div class="wedge wedge--north" data-seat="2">
+              <div class="wedge-bg"></div>
+              <div class="wedge-inner">
+                <div class="setup-stack">
+                  <div class="wedge-kyoku">東一局</div>
+                  <button type="button" class="pick-east" data-east="2">开局坐庄</button>
+                </div>
+              </div>
+            </div>
+            <div class="wedge wedge--east" data-seat="3">
+              <div class="wedge-bg"></div>
+              <div class="wedge-inner">
+                <div class="setup-stack">
+                  <div class="wedge-kyoku">東一局</div>
+                  <button type="button" class="pick-east" data-east="3">开局坐庄</button>
+                </div>
+              </div>
+            </div>
+            <div class="wedge wedge--west" data-seat="1">
+              <div class="wedge-bg"></div>
+              <div class="wedge-inner">
+                <div class="setup-stack">
+                  <div class="wedge-kyoku">東一局</div>
+                  <button type="button" class="pick-east" data-east="1">开局坐庄</button>
+                </div>
+              </div>
+            </div>
+            <div class="wedge wedge--south" data-seat="0">
+              <div class="wedge-bg"></div>
+              <div class="wedge-inner">
+                <div class="setup-stack">
+                  <div class="wedge-kyoku">東一局</div>
+                  <button type="button" class="pick-east" data-east="0">开局坐庄</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-play" class="screen-table hidden">
+        <div class="table-square-outer table-fill">
+          <div id="table" class="table-square" aria-label="四方牌桌">
+            <svg class="table-diagonals" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <line class="diag diag-a" x1="0" y1="0" x2="100" y2="100" />
+              <line class="diag diag-b" x1="100" y1="0" x2="0" y2="100" />
+            </svg>
+            <div class="table-center-dot" aria-hidden="true"></div>
+            <div class="wedge wedge--north" data-seat="2"><div class="wedge-bg"></div><div class="wedge-inner"></div></div>
+            <div class="wedge wedge--east" data-seat="3"><div class="wedge-bg"></div><div class="wedge-inner"></div></div>
+            <div class="wedge wedge--west" data-seat="1"><div class="wedge-bg"></div><div class="wedge-inner"></div></div>
+            <div class="wedge wedge--south" data-seat="0"><div class="wedge-bg"></div><div class="wedge-inner"></div></div>
+
+            <button type="button" id="btn-menu" class="table-center-menu" aria-label="点数结算">⋯</button>
+
+            <div id="settle-center" class="settle-center hidden">
+              <p id="settle-center-meta" class="settle-meta-line"></p>
+              <p id="settle-sum-line" class="settle-sum-line"></p>
+              <div class="flags flags-compact">
+                <label><input type="checkbox" id="chk-ryu" /> 流局</label>
+                <label><input type="checkbox" id="chk-dealer-tenpai" /> 流局庄家听牌</label>
+                <label><input type="checkbox" id="chk-dealer-won" /> 庄家胡牌</label>
+              </div>
+              <p id="hint-dealer-riichi-pot" class="settle-hint-line hidden">
+                庄家胡牌：立直供托已全部加给庄家，四家点数变动请勿再计入供托。
+              </p>
+              <div id="winner-pick" class="winner-pick hidden">
+                <div class="winner-pick-title">供托归胡牌者</div>
+                <div class="winner-pick-radios">
+                  <label class="winner-pick-lbl"><input type="radio" name="winnerSeat" value="0" /><span data-ws-lbl="0">—</span></label>
+                  <label class="winner-pick-lbl"><input type="radio" name="winnerSeat" value="1" /><span data-ws-lbl="1">—</span></label>
+                  <label class="winner-pick-lbl"><input type="radio" name="winnerSeat" value="2" /><span data-ws-lbl="2">—</span></label>
+                  <label class="winner-pick-lbl"><input type="radio" name="winnerSeat" value="3" /><span data-ws-lbl="3">—</span></label>
+                </div>
+                <p class="pot-hint">请点选胡牌者（不含庄家）；供托由系统加给该家。庄家胡牌请勾选「庄家胡牌」，勿在分数里重复加场供。</p>
+              </div>
+              <button type="button" id="btn-settle" class="primary primary-compact" disabled>确认结算</button>
+              <button type="button" id="btn-settle-cancel" class="ghost ghost-compact">取消</button>
+            </div>
+
+            <div id="table-end-screen" class="table-end-screen hidden">
+              <p class="end-msg">对局结束</p>
+              <button type="button" id="btn-new" class="ghost">新开一局</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="riichi-overlay" class="riichi-overlay hidden" aria-hidden="true">
+      <div class="riichi-burst">リーチ</div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
